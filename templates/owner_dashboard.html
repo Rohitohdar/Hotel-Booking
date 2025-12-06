@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <div class="restaurant-info">
+            <h3>{{ current_user.restaurant.name }}</h3>
+            <p>ID: #{{ current_user.restaurant.id }}</p>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 1rem 0;">
+        <ul class="sidebar-nav">
+            <li class="active"><a href="#orders" onclick="showSection('orders')"><i class="fas fa-clipboard-list"></i> Manage Orders</a></li>
+            <li><a href="#menu" onclick="showSection('menu')"><i class="fas fa-book-open"></i> Menu Items</a></li>
+            <li><a href="#tables" onclick="showSection('tables')"><i class="fas fa-chair"></i> Tables & Status</a></li>
+            <li><a href="#analytics" onclick="showSection('analytics')"><i class="fas fa-chart-line"></i> Analytics</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <!-- Orders Management -->
+        <div id="orders" class="content-section">
+            <h2>Incoming Orders</h2>
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Mock Data -->
+                        <tr>
+                            <td>#1024</td>
+                            <td>John Doe (Freq.)</td>
+                            <td>1x Burger, 1x Coke</td>
+                            <td><span class="badge warning">Pending</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm">Accept</button>
+                                <button class="btn btn-outline btn-sm">Cancel</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Menu Management -->
+        <div id="menu" class="content-section" style="display:none;">
+            <div class="section-header">
+                <h2>Menu Management</h2>
+                <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Add Item</button>
+            </div>
+            <div class="menu-grid">
+                <div class="card menu-item">
+                    <h4>Classic Burger</h4>
+                    <p>$12.99 • 15 mins</p>
+                    <div class="actions">
+                        <button class="btn btn-text btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                        <button class="btn btn-text btn-sm text-danger"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tables Management -->
+        <div id="tables" class="content-section" style="display:none;">
+             <h2>Table Management</h2>
+             <div class="card">
+                 <form class="form-inline">
+                     <div class="form-group">
+                         <label class="form-label">Total Tables</label>
+                         <input type="number" class="form-control" value="10">
+                     </div>
+                     <div class="form-group">
+                         <label class="form-label">Available Now</label>
+                         <input type="number" class="form-control" value="4">
+                     </div>
+                     <button class="btn btn-primary">Update Status</button>
+                 </form>
+             </div>
+        </div>
+        
+        <!-- Analytics -->
+        <div id="analytics" class="content-section" style="display:none;">
+            <h2>Performance Analytics</h2>
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <h3>Weekly Revenue</h3>
+                    <p class="stat-value">$1,240.50</p>
+                    <p class="stat-trend success"><i class="fas fa-arrow-up"></i> 12% vs last week</p>
+                </div>
+                <div class="card stat-card">
+                    <h3>Monthly Revenue</h3>
+                    <p class="stat-value">$4,850.00</p>
+                </div>
+                <div class="card stat-card">
+                    <h3>Active Customers</h3>
+                    <p class="stat-value">145</p>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <h3>Revenue Distribution</h3>
+                <div class="chart-placeholder">
+                    <!-- Placeholder for chart -->
+                    [Chart: Weekly vs Monthly Income]
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-light);
+    }
+    
+    .stat-trend.success { color: var(--success); font-size: 0.9rem; }
+    
+    .chart-placeholder {
+        height: 200px;
+        background: rgba(255,255,255,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        margin-top: 1rem;
+        color: var(--text-muted);
+    }
+</style>
+
+<script>
+    function showSection(sectionId) {
+        document.querySelectorAll('.content-section').forEach(el => el.style.display = 'none');
+        document.getElementById(sectionId).style.display = 'block';
+        
+        document.querySelectorAll('.sidebar-nav li').forEach(el => el.classList.remove('active'));
+        event.currentTarget.parentElement.classList.add('active');
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Experience Premium Dining</h1>
+        <p>Discover the finest restaurants, book tables, and order exclusive meals with DineXpress.</p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">Get Started</a>
+        {% endif %}
+    </div>
+    <div class="hero-image">
+        <!-- Placeholder for a nice hero image, using CSS gradient for now -->
+        <div class="hero-placeholder">
+            <i class="fas fa-utensils"></i>
+        </div>
+    </div>
+</section>
+
+<section class="restaurants-section">
+    <h2>Featured Restaurants</h2>
+    <div class="restaurant-grid">
+        {% for restaurant in restaurants %}
+            <div class="card restaurant-card">
+                <div class="card-image">
+                    <!-- Placeholder image -->
+                    <div class="img-placeholder">
+                        <i class="fas fa-store"></i>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>{{ restaurant.name }}</h3>
+                    <p class="cuisine"><i class="fas fa-utensils"></i> {{ restaurant.cuisine or 'Multi-Cuisine' }}</p>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> {{ restaurant.location or 'City Center' }}</p>
+                    {% if current_user.is_authenticated and current_user.role == 'customer' %}
+                        <a href="#" class="btn btn-outline btn-sm">View Menu</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <p>No restaurants found. Be the first to join!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4rem 0;
+        min-height: 60vh;
+    }
+    
+    .hero-content {
+        flex: 1;
+        padding-right: 2rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, #fff, #d4af37);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-content p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        max-width: 500px;
+    }
+    
+    .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .hero-placeholder {
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle at center, rgba(212, 175, 55, 0.2), transparent 70%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10rem;
+        color: rgba(212, 175, 55, 0.5);
+    }
+    
+    .restaurant-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .restaurant-card {
+        overflow: hidden;
+        padding: 0;
+    }
+    
+    .card-image {
+        height: 200px;
+        background-color: rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .img-placeholder {
+        font-size: 3rem;
+        color: var(--text-muted);
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .cuisine, .location {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}

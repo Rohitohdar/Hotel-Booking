@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="sidebar">
+        <ul class="sidebar-nav">
+            <li class="active"><a href="#restaurants" onclick="showSection('restaurants')"><i class="fas fa-utensils"></i> Nearby Restaurants</a></li>
+            <li><a href="#active-orders" onclick="showSection('active-orders')"><i class="fas fa-clock"></i> Active Orders</a></li>
+            <li><a href="#history" onclick="showSection('history')"><i class="fas fa-history"></i> Order History</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <!-- Restaurants Section -->
+        <div id="restaurants" class="content-section">
+            <h2>Restaurants Nearby</h2>
+            <div class="search-bar">
+                <input type="text" placeholder="Search by name, cuisine..." class="form-control">
+            </div>
+            
+            <div class="restaurant-grid">
+                <!-- Mock Data for now, ideally populated from backend -->
+                <div class="card restaurant-card">
+                    <div class="card-image-sm">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3>Royal Bistro</h3>
+                        <p class="meta">American • 1.2km</p>
+                        <div class="status-badge success">
+                            <i class="fas fa-chair"></i> 4 Tables Available
+                        </div>
+                        <button class="btn btn-primary btn-sm mt-3">View Menu</button>
+                    </div>
+                </div>
+                
+                <div class="card restaurant-card">
+                    <div class="card-image-sm">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3>Pizza Palace</h3>
+                        <p class="meta">Italian • 0.8km</p>
+                        <div class="status-badge warning">
+                            <i class="fas fa-chair"></i> 1 Table Available
+                        </div>
+                        <button class="btn btn-primary btn-sm mt-3">View Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Orders Section -->
+        <div id="active-orders" class="content-section" style="display:none;">
+            <h2>Active Orders</h2>
+            <div class="card">
+                <div class="order-header">
+                    <h3>Order #1023 - Royal Bistro</h3>
+                    <span class="badge warning">Preparing</span>
+                </div>
+                <div class="progress-track">
+                    <div class="step completed">Received</div>
+                    <div class="step active">Preparing (15m left)</div>
+                    <div class="step">Ready</div>
+                </div>
+                <div class="order-actions">
+                    <button class="btn btn-outline btn-sm">Pay Balance</button>
+                    <button class="btn btn-text btn-sm text-danger">Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- History Section -->
+        <div id="history" class="content-section" style="display:none;">
+            <h2>Past Orders</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Restaurant</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Oct 24, 2025</td>
+                        <td>Pizza Palace</td>
+                        <td>2x Pepperoni Pizza</td>
+                        <td>$25.00</td>
+                        <td><span class="badge success">Completed</span></td>
+                        <td><button class="btn btn-text btn-sm">Rate</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        display: flex;
+        gap: 2rem;
+        min-height: 80vh;
+    }
+    
+    .sidebar {
+        width: 250px;
+        background: var(--bg-card);
+        border-radius: 16px;
+        padding: 1.5rem;
+        height: fit-content;
+    }
+    
+    .sidebar-nav {
+        list-style: none;
+    }
+    
+    .sidebar-nav li {
+        margin-bottom: 0.5rem;
+    }
+    
+    .sidebar-nav a {
+        display: flex;
+        align-items: center;
+        padding: 0.8rem 1rem;
+        color: var(--text-muted);
+        border-radius: 8px;
+        gap: 0.8rem;
+    }
+    
+    .sidebar-nav li.active a, .sidebar-nav a:hover {
+        background: rgba(212, 175, 55, 0.1);
+        color: var(--primary-color);
+    }
+    
+    .main-content {
+        flex: 1;
+    }
+    
+    .restaurant-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    .card-image-sm {
+        height: 120px;
+        background: rgba(0,0,0,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: var(--text-muted);
+    }
+    
+    .mt-3 { margin-top: 1rem; }
+    
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        margin-top: 0.5rem;
+        background: rgba(255,255,255,0.05);
+    }
+    
+    .status-badge.success { color: var(--success); }
+    .status-badge.warning { color: gold; }
+    
+    .progress-track {
+        display: flex;
+        justify-content: space-between;
+        margin: 1.5rem 0;
+        position: relative;
+    }
+    
+    .step {
+        position: relative;
+        z-index: 1;
+        background: var(--bg-card);
+        padding: 0.5rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+    
+    .step.active { color: var(--primary-color); font-weight: bold; }
+    .step.completed { color: var(--success); }
+    
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+    
+    .data-table th, .data-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .data-table th { color: var(--primary-color); }
+</style>
+
+<script>
+    function showSection(sectionId) {
+        document.querySelectorAll('.content-section').forEach(el => el.style.display = 'none');
+        document.getElementById(sectionId).style.display = 'block';
+        
+        document.querySelectorAll('.sidebar-nav li').forEach(el => el.classList.remove('active'));
+        event.currentTarget.parentElement.classList.add('active');
+    }
+</script>
+{% endblock %}
